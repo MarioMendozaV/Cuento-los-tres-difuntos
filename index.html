@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Los tres difuntos | E-book</title>
+  <meta name="description" content="Cuento corto Los tres difuntos, de Mario Mendoza Villalba, en formato e-book para lectura en celular.">
+  <meta property="og:title" content="Los tres difuntos">
+  <meta property="og:description" content="Cuento corto de Mario Mendoza Villalba en formato e-book.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#1d140e">
+  <style>
+    :root {
+      --bg1:#170f0a;
+      --bg2:#3a2618;
+      --paper:#fff4df;
+      --ink:#211711;
+      --muted:#7a5b41;
+      --accent:#d7a55d;
+      --font-size: clamp(1.55rem, 5.4vw, 2.45rem);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin:0;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(215,165,93,.22), transparent 28rem),
+        linear-gradient(145deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .topbar {
+      position: fixed;
+      top:0; left:0; right:0;
+      height: 52px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:.75rem;
+      padding: .55rem .85rem;
+      color:#f7e2bd;
+      background: rgba(20,12,7,.68);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      font-size:.88rem;
+    }
+    .brand { font-weight:700; letter-spacing:.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .progress { color:#f2cf94; font-variant-numeric: tabular-nums; }
+    .book {
+      scroll-snap-type: y mandatory;
+    }
+    section {
+      min-height:100svh;
+      scroll-snap-align:start;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 74px 18px 86px;
+      position:relative;
+    }
+    .cover {
+      color:#fae9ca;
+      text-align:center;
+      padding-left:24px;
+      padding-right:24px;
+    }
+    .cover-inner { max-width:780px; margin:auto; }
+    .cover h1 {
+      font-size: clamp(3rem, 12vw, 6.5rem);
+      line-height:.92;
+      margin:0 0 1.2rem;
+      text-transform:uppercase;
+      letter-spacing:.035em;
+    }
+    .cover .by {
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      color:#f4d8a8;
+      margin:.25rem 0 1.2rem;
+    }
+    .cover-img {
+      width:min(68vw, 360px);
+      border-radius:20px;
+      box-shadow:0 18px 50px rgba(0,0,0,.5);
+      margin: 1rem auto 1.4rem;
+      display:block;
+      filter: sepia(.25) contrast(1.08);
+    }
+    .hint {
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      font-size:1rem;
+      color:#ecd0a3;
+      opacity:.95;
+    }
+    .card {
+      width:min(92vw, 760px);
+      min-height: min(70svh, 720px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: clamp(1.4rem, 6vw, 3.5rem);
+      background:
+        linear-gradient(180deg, rgba(255,250,238,.96), rgba(255,244,223,.96));
+      border: 1px solid rgba(255,255,255,.52);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.38);
+    }
+    .card p {
+      margin:0;
+      font-size: var(--font-size);
+      line-height:1.42;
+      letter-spacing:.003em;
+      text-wrap: pretty;
+    }
+    .page-num {
+      position:absolute;
+      bottom:64px;
+      right:24px;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color:#f0d6ac;
+      opacity:.88;
+      font-size:.95rem;
+    }
+    .end-card {
+      text-align:center;
+      max-width:760px;
+      color:#fae9ca;
+      padding: 1rem;
+    }
+    .end-card h2 {
+      font-size: clamp(2.4rem, 8vw, 4.6rem);
+      line-height:1;
+      margin:0 0 1.2rem;
+    }
+    .end-card p {
+      font-size: clamp(1.2rem, 4vw, 1.75rem);
+      line-height:1.45;
+      color:#f4d8a8;
+    }
+    .controls {
+      position: fixed;
+      left:50%;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      transform:translateX(-50%);
+      display:flex;
+      gap:.45rem;
+      align-items:center;
+      justify-content:center;
+      z-index: 12;
+      padding:.45rem;
+      border-radius:999px;
+      background: rgba(20,12,7,.72);
+      backdrop-filter: blur(12px);
+      box-shadow:0 12px 34px rgba(0,0,0,.35);
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    button {
+      appearance:none;
+      border:0;
+      border-radius:999px;
+      padding:.72rem .9rem;
+      background:#f4d8a8;
+      color:#211711;
+      font-weight:700;
+      cursor:pointer;
+      font-size:.9rem;
+    }
+    button.secondary {
+      background: rgba(255,255,255,.12);
+      color:#f4d8a8;
+      border:1px solid rgba(244,216,168,.25);
+    }
+    .copied {
+      position:fixed;
+      left:50%; bottom:74px;
+      transform:translateX(-50%);
+      background:#fff4df;
+      color:#211711;
+      padding:.65rem 1rem;
+      border-radius:999px;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      opacity:0;
+      pointer-events:none;
+      transition:.25s;
+      z-index:20;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    .copied.show { opacity:1; }
+    @media (max-width: 520px) {
+      .topbar { height:48px; font-size:.78rem; }
+      section { padding: 66px 12px 82px; }
+      .card { min-height: 72svh; border-radius:24px; }
+      .controls { width: calc(100vw - 18px); justify-content:space-between; }
+      button { padding:.68rem .72rem; font-size:.82rem; }
+      .page-num { bottom:60px; right:18px; font-size:.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Los tres difuntos</div>
+    <div class="progress" id="progress">Portada</div>
+  </div>
+
+  <main class="book" id="book">
+    <section class="cover" id="cover">
+      <div class="cover-inner">
+        <h1>Los tres difuntos</h1>
+        <img class="cover-img" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAkACQAAD/2wBDAA0JCgsKCA0LCwsPDg0QFCEVFBISFCgdHhghMCoyMS8qLi00O0tANDhHOS0uQllCR05QVFVUMz9dY1xSYktTVFH/2wBDAQ4PDxQRFCcVFSdRNi42UVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVH/wAARCAEWATwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwC/qWsDTroQ+SH+QPuL4HJIx0PpVUeKAQSLeLA9bjH81ql4t41Hv/qEPH+89c02Tnk/lQB2Y8UJjmBPfE4/woHihOn2eL/wIH+FcaiFm4IqcLjgZoA6w+J1Jx9ni/8AAgD+lIPEqAnEMXPrcD/CuVZT2PtQindyx+mKAOs/4SZe9sh/3Zgf6VG3iqIYVrcBicY85a5S5eWORRHg5OAnGW96pspeeRCwGASxLEg/40Adx/wlEYwTbgZGQTMvNN/4S2MPtFtGTnGPPGf5VxLyu/7xc/Iu0dBjt/kU0Yhh3nIdiVDAcfgfx/lQB2v/AAmEWebeIfW4H+FPHi6JsfuIueP9f/8AWrhEgIjWV+AW2jGCPXNK2xXIZ08tORjq3+B+tAHcP4shPSKL8Lj/AOtQ3i6JCAbeMZ6fv+v/AI7XDbeSHQxgZBwueQKIPLcyNMcHYxXPc/1oA7geMYmyRBFgdT55/wDiaX/hMYf+feHH/Xx/9jXDSFFVBE/ylfmPOM8/0qMEomMYBGM46mgDvT4vh3Y8iL/v/wD/AGNSL4sjbgQxE9gJ/wD61cCijOJDgngE55yevH40+JWcY27gATnso7nj/wCvQB3L+LEXGbeLnp+/PP8A47TP+Ewh/wCeUH/f8/8AxNcbMUlYkyHj+6vA/D8qgjiE7qkQYtglsAmgDuv+EwRRzbw4/wCvj/7Gj/hL48jMEI/7bn/4muBIcEhmwoPAPf2p6TBvk5Xbypz909uaAO8Hi5D/AMu8I/7eP/saRvF8a4zBFk/9Nj/8TXElUR5Dt3sw+Xa3T/HimKDLHl2AfgDJ5JJ/z+VAHbr4wiY4EERPtOf/AImlPi6LH+phz6G4/wDsa4hTDGGYF94Y4OO3FREMNzNuBzjGen+FAHeDxdHk/wCjwnHpcj/4ml/4S5M4W3hJ9PtH/wBjXBoCyyAqchPpx70M6ZTaO3I9D/nH60Ad7/wli9DbRg/9d/8A7GlfxWqgH7LGAecmft/3zXDJLvJWdsoec9T7e9XY0XyzGHDKxyrqOAcA4Pp3oA6k+L4lPMEP/f8A/wDsaUeL4nbAgiP/AG3/APsa42W2aMMWVkZO3Wq0kexzjK+mOtAHeL4sRlytvEe/E/8A9jTW8XLnb9liz6G4/wDsa4qI71YoCCGBIHcen50SRtGx6GQ547qO+aAO1PixFPNvFz0/0j/7Gnt4qUAk20eR1/f/AP2NcM6/ulGSHUFl5/GnhmLHfgFlIwfbH+FAHYnxcgHNtF/4Ef8A2NB8VpyTbwj63H/2NcPJ98j+Ek4/OpIkaaUhehoA7dfFKngW8RPoJjk/+O1vQyLPBHNjG9Q2D2yK8ztjiVG7OSFHtivSdPB/s62/65L/ACFAHOeLBjUj14t0/wDQmrmhncR834Cum8Wf8hFh/wBO6dOv3mrnI1G77x60ATwlUUgZ9+K2rHSEkiEtw7KT0jBwfxPOKqaXbJJdQqcMCc/lzXQxxMBI7uAq+uc/5zmgCvLoVqV2o7RuQMHcGyfyFYN5aNZztDMCJF546Ee1dJK06SC5RcAkbSCDnj2qprbma3SQkiZWAYMOgxz/AJ+tAHOGOOVnYMS5QqMmmH7LBE8fnYlCBd+3p649asqzxyEs6n1xVb7MHcySHBdcbc5xz6/T+tAFGNY9wM7n5ApAC5LDGT/+upBG0bZMOWZDIODhR6/hz+NXmt0JXnZGsZDtjrjgf4/hUF1JFcJHCjPnAjUtwMdMnk5+lAGdGzBlDqXTO4KeA3+cU8vtG8xAP5m5scAD0/nT3xHGmMeZHy23qOT3/EUsSZk2SEvC7hic4yTyD78Z/OgBcwsEdy3B5UZwx7885zzmq83mMqR5GwLxgjp71oM0cDlZldlV2IYDAyeg/wD1dKptJEyGONSHbjO7twMDPbrQBD5ZYMdpaQ4IA9Mcn+VWEhmaE+bI6xxuQMjIB7/rilh2xziNouR8rMXOFJPXj6fpT4Y2RJN22RVbAyCcN3x9R/KgBkSruIjTzUQhi+3b26E0eeTKpYFYWOfK3EbgD0+lFxMzQ+XKo3btzYPTjAB5qAs4lD24IUMNueeR04NAFqeWR7dVRQkLEs3QAtn+Q4/wquVTOyKPJKgEswxnufamxg7jnPmn1NSQxSfvFRTux1HAA45/WgCCRR5ZyW3L8ufX/CkAw37sBlHryKndnhZotoO1tuWQfrTg0cJ3OCH3dFIGCPXjnv0oATa1u5O6QBMZQgHvwDyeOtKEincNzGX+6NpP+fwpAEkQtvdEZuh4BIHvn1o2wsu95RubCjHAH4Y4FADTC0LLIv1yR7+lMycs0oO8/MM8c+tOd0JADl8DGeen4mlSUpGJjhsNgAjv60AIVyzNnkr0AIye9LGkcY/eZMoJUpt7Y/xNTlFlhDncjk45Hy9e3p2qJ7RgDJlnAx82OM0ARS5E7E4yckgdORT7e5+zsEI3Rls8cH60EuHd+M5zjdycioWXaAMNhgDnGMn2oA3QY3A+YyEpkNjHGep9+maqtbMsnlEqcdGxye+BVczyWN6xViyhiMA9eBV0tGyAM4MZwVIOduTz9PSgDPPmW0qsDtYH8cVZhZJQbuTB27gUA9gB/wDrqS4jLIZgud3v1wOOaz2Bj7MEb0PBoAc2VKPkgHJz+HNXHG99y5YMhx6DgjPt0zVBs/Z1LZwzZ6/h/Sta0gEkdvtyQy88f7OP6n9KAMqQfP04I9Ku2qLFZszLkuOoH3R/kfrUJiM12FPCdSFxwKklbPlonHGSAM4/z6e9AD4Ob1WZcAEgA/5/D8K9G07/AJB1tg8eUv8AIV5tZES3QK/Kijv6YPFekaeM6dbY6eUv8hQBz/irnUWH/TBP/Qnrm0OG6966bxRj+026f8e6cf8AAmrGtRF5gR7dXDYB+blee1AE+mTpDdwy8/K2CfYjB/nXS3CSRzHZliw4IHXOa569s47eZ2hjc24IwxB7jNWtP1g2m1XVpYwMLn7y0AdSgZoArrgsMnPasLxCEjjSEvvdzufjsOAT/n1qSbxJGY/3Ns5fsX4A/wAayFjl1CWWZ5OQAXkfoBQBQdFOdu78Kkl06WBSZFI2kZ+bJFXpZYLOwQRyIJQx3MBncD0zkfpVWG9llm3Bi7uc8YH9KAKU7CFMAM6nq2cAfSoIYEuYiJHZJYzgE5OQSDnP0rTkitWIaRiRsK7V4IJ7/wAqJLqzZVjEYCqMAqDnp3oAzbxY3lWKPcPMk+aQngk9Bj2pYoTBabJXVJd2UEnOPcVdaON2UxkHHTPGKjubSRizMo8vYSSTz0P/AOugDIk3TSR+Y5wx/i7DPrRFC7uqBADIflyM4/P2q9bWpeOTdFhGAZCB0B4OPyqzDCsYAAJwxYE9Vz2oArWNsTv/AHf7jnqOQVHB/U0T3MkYTZMBGRkhBu7AZPv/APWq1ceYUXy3kUck7OPck1Ua2lht3JiLI5XGW6YB5P5igCtDA1wkUa4VpWO4u/3scjj/AD1py22YCY4WLBmIkJ+6o7fXj9aetu87SqEJn3huTwAfb8aR5mitfI3b1kG51P8ACf8APNACQWkfk+ZI6qyvuPIyFH9T/SnXDzCNVDIPNYcK/JBxwfQDgY9qGinBE/lgLIPlUdWXAzj3x3qOaIBEC/OFA3Bv755I/TH4UARxsXVoyivI7jDN36jj86b5cjAbiHcKflxzyP1NTy2z+emCRIdoJPRXI4H6VcuIQkKgrKsrAFz2Jx0Lfh+lAGZvCSxrIN5C469/y69Kj28rGSVIJ3E8gCrqwqkKyGIs53AKOnYbj+J/lUNvKtu7S7PMwOOOhz0/nQBGkI3YQhsKNxz16E/T/wCtUsyxwxRrv38knaOh7f0pqy/wLIN2VLD8SMfkadvRoTK5d1LdAuACR/j/ACoAaszZcmQOzAsW9zg4pVnVYfKUurHBbBBU1FCrylwFz8gQYwOeMfypmxVPLbmXACjvQBa83E78jdtxls5J9qdPGqFYlRlOASCcg1E0E91cSJEhZsBmyemBTmt7+3CmWN2A988fUUAMuk2TFgvR2wpGaZauTOEBChvlwenPFaC6bd3bPKkRZFJBZiBk5/Ws+eB4JBHIpRl6gjBoA2id8OCPnU7WQj2znH61mXAAfZtLEj7v4fzqbTp2kkfex80HcMn73GKmuEVx5wPOFIbpt6Hj86AMjOVC5yOorY0iQLCq7cgEsPfn/wCt+tZNzznA5H3vrWqB5VoNmV2Rlcjgk5x+ooAduSRiIkwADuyf09zjj6n2qjIhUF2PLHOccVcgx9nCoH+aQ5I6tjHU9ueaqXRMtwFGBuYDpkD8KAJ7MLFJFH1Ygjg98EmvRdOONOtQP+eSfyFebQOWvosA4GTk+mMCvStP/wCQfbYBx5S/yFAHN+L2K37Ec/6On/obVzUFwwlBz354rpPF/wDyEDz1gT/0Jq5pFOcDn6daAN62Z7gSgsG3Lu2s+38ffFMngjUv5LCVU6kcZ+nWsjbOf9VuOegHWpba5uLN9yrhu+4ZoAuPHLGdslrIpboCuP6Vo/Pa2BX7L5Ug++7Y+YZHH16cVkpqtwgO5i247vmAIz68iq8t9cszspYb/vDOc0APuXw/X06/SmDdjJOcjseKiVp34OSp61NHbynBQk+gX+lAD4YZ5nCICCRn06danmlsrEMrN9olBwDnA9+PaguNPtmeQM0zgqoU9B/9espZgOBDGfMXJGOcdqANE38G51kgaEkZJUkj8BTkYSbxH84HGCeffjFZkAeeaNFyA7BOB157/kK17S0jtdRKO6tJGPMY8n9eh9KAEXfvXduH6f0q3aQPLNE0oZY2ONwGM498VIbqPdvnYSDduIzyeOlVn1IMgQLyoIU7j0z04FAFia4VYp9kG0BWCkE/n79KybpC+4bGYx7WIY8KPYf561Ye4l+zyKc7dh454oUKttK2w7njGWOegAoABELSxZ3JEoj2lx35OPeqCxPczeQyZXJRZFXBznPI/MfjWn5XmRqsodlIzt6ZqC1ilmv906Fdn90/dJ/hP1Bz9aAK8si6fbRo6ZuMbgrk4TIGRx/nmqH26cEEBQqnIG0EA0am5+2y8DhiP/rVqeGoLdzLLcxbo1/jPAJoAh0+9SebybiMNKxG11/vDp/Ork1mZ7lnkWTbgAEnJ68j2/xp0/2EXKyQsc+eB8qnOT25p14/lR7Q0oduwGSR9MfSgDP1F513ZBVDnCEAZ9xx7/jVaaMSb/LSVkwHbHCnGB3+vX/Gn7WxG0iF48scZ7gY7D15zimrloF3425IOBhmI6D86AIIIXZicqqFgMhRgkn+VDp5kO1No2u2DuOAMdqlijdMxYUMHBZec5HbPTv+tXJbZ9rRQkqWXcwJxwT07cY7e3vQBnIAqnyzncm5gT0PPYGo5REhVUYucdegycZ/rVu4MIYrAzKu0k547/5AqpJ5oiR2JAK8Ej3z/WgC5Z3bW17OA33xgc9fTmri60qSBbmHI6blGDjpmse53LcOcbRu445zW19ntbmNY0G+SOIZbbt3N1/r+QoAvxSpOgntZic4yFPQZycjp7dKW6MGoxNHOmyUcq54OPUf4VykU01jOWiZkZeqnvW/DcRanB5ke2K4U7m45Bx1oAxJIzbXKqV3MhwfcZrSiLPbeQQTlzjH/fWf51U1HcZHDjaehU8EYqSB2ZljQ5MjB1z6kZOP8+tAFSaPJVE5LYxn3rTuQE05XBDCQBTn2Of5EfyqhKdskR4IGOfx6Ve1BQEtl+7wrnjoTtoAVY/Js1ZQGH4cPkj/AOv+FUUURyMT97BGAvPp/L+VXLlnjhjHQNzweRx/iKpHEdu7P95sjGOg6D+tADrJi94shAHJ7dOP/wBdel6cf+Jba/8AXJP5CvMbPIuYUI5x1I9j/wDXr0/TcnTbXn/lkvb2FAHP+KRnVcdT5CY/76asKOEMBnjGO38q3fFTiLUmkYEhbdeB1+81c812s0G6OTa0eSe/Gfp7jj3oAGjMbgJKA4BbBOD+lS/6XP8AMVLggksAT9ecVmyztddUJKrgle59T6UtvfLAA2GOF2D5iP0/z0oA1EsVeMTXDJEjDg7c55ximpp84kIVAQADkMMY+tRRSy3QG9HDBdxLA8/0qwXuQnlCL931wOM/nQBJHaOZUjKiN89WOBjFOAVXfaxdV4JY4/TNQvPcKAqQhcfQn86aZLl12NHtAOchcc0AGqyZteIwQCSxx+Q69M1l2zp58ZlACEksvvyB9McVqlZp4WUR7jtLAEkjgdf0/SqWnWM1zepkHYCCxY9R6UAbGj2Pk3bT5EihcHnOD7H6VPNGkN5JtjLGTG04GR1POetV5GNkgMCEqW27McbvQe/Slkn87a5hkVxnJfC8f57UAEkIZjtUjHUkZH6U1EtlYJId+e4HSqzKjcb8Hvk5p6RInO4scdAKALUscMUE4Ztx2EqAcEfWkeRHt5CqRohTgkDrj3qtKieU4ZiCVIAYYzxUEtwyOIysZidduMj6UAWZbuOOIOhEiqcHAwR+lEN+jmR0jCrkbm3E+wrCkkQ7iARnsf5j/PemFmYruIAHBx3oA0Zgg1JxwVnGFZ+mfTNa2kxJFH5DLvtiSxYdRz+vase0YXZKFSY0+fk/dH1rRE0lpnaA0eOdo5FACS3dhHGIY0BYSbkdV/i3fxen0qa5VZXAbdgMGO3vjoP5flVRJ4L14Y7eFtyHLqAAD6HOOtRXf2i2ZbiSNwjnhT8w+gP0oAbcNKkpSLCKpGEUkZyeMn35oe2KTqnkiTauWJOC4zgkf99fpUFrMyu2GRULglmOSfbn+la9oEusypAV4IDHnjNAEN5biNZHVPldgOvTrn+Zp4BimDGMuwi+6Dz2pL91hEUQBySGySPcfzqjLJDdBVlZUBOwMudvGP8APNAFeeZWJEYMZVfmBOc4Pr+OaqSklF8zdwCAO+Af8ashDKkjAKil8AAknk8D6cVA4HlE7TntheAM0ASjy11DF0h2bySAeTn9MZroYZ4QzsYgZc5A7dOntx2rmZiv2mQ5By2QQuMc+lak+pI6kRgnAxuYj5vr+dADJrRZrl53fCAgtzwPWs2G4NteieLO3fwOmRmtSKE3NvJLJtP8KD0z3rJ8gozOw3Ip5x70Aa+pok1st0gGQOQB27iqUSFY4pVYBvvAemD1ppvM25jVSA3BJogkLWTKOQC3UdOP5fMaAJ40V78B1wWlJK/j/wDXqzeRq6oVChWkCj2A4/nmq9oAbyJnOdozg9yBg/Tpn8KtOxlu4oG27VIDdeex4+poAbcMJT8uV2pls/y/n+NZpBndgBgb+T+tXLrzIzJG2cmQ5z2Az/gar2KZeWU9FAAz/n8PxoAdYBhcpIQRkcelel6b/wAg21/65J/6CK8ysz5l3FtHyrwW9eK9N04f8S215/5ZJ/IUAc14wcx3buBn9wgI9RubiuQmDAsV5zyAB29667xpxLKckfuY+f8AgT1xPOfl4HGTQBIPvtxjtjPT60Idrqc8dSeuOP51YBQRKF45G7rk9/8A634CoXjYD/VgueRnnjGaAJTP5SGGIkb8bgeAG9Rjn0qzBdpAvzKsjvg5P09v69M1QDImFKHB6gclverNo9uv3lyQQGUrweTk/r0oA10YugYlDkZIVs49uKmtrOa9mMcEW7HVjwq/X0qFYI0REQDJwPlHOfeuhgjFtAkUajyEwWPdyf8AIoAZbWC2AEseZ5dvzMeF29wv4VTujBBdFLVg2eXQDhSTjr2z+lbckiTMo2ggrlcDGef8j86pX9uiwuwjXYEIYhe2Ov5YP50Ac9NctJqMcQBUbmHIJyc9vzoljVbhkaVhtbaSAadcRNBcx5ZG2yKQccEH+nf8at3EQj87aNwExIL9cH/69AFdVjUf60kk9CAP502W8hjdI3Xcr8KykHJ6elVrm98piBArKMg8d/r2qhdiHLFQwJOQWB5HtQBba8SYFXG3DDawB69v88VQ3+WGIBITKowbO31psRVrlAgyC4+Yk8e9ND7h5RJ2jnrkD60AGBuBCnPuOM/17Vr6L4fl1GITzu0NsM8kZZ8eg9PesrmWQKkW0Btoz1ya9FtgsMBt1OViUIPYAYoAxbu3s49Ja3sEQvlXlCjOVz69/wD69UpoJpQIy+wEZ4GNw4HH61vyKF3B03IwEb47A8ZrJtpE3+TOx2xDEh7ccf0wKAH6TZf2ePMltnkkmwwCkDaOw5Nb1pb70dnj2AnPlZBH4jp1qvAjvJ9pmASR8qo7IoPT/wCvWjFkQZBwSep/z60AYGt6BbyR5tgscmcgR4UH2wOK563ZI90UCHz2Xljn5fX+Xf1rtoH85lOT1HJ9wf8AGuH8RRiDVZFCn97h8dOtACJM+6OA/MyOBuwBgZA/KqpG2NJF4bexwp4GMdjTrYhrjzHfLgjtxwRUbRloEYrtUbj3B7CgBVnkLSSJncRkEEjjI6UySUupQsVCLgjsD6UoZD5igLtCZG3PPSo0DAq2CMg4Bz6UAXrKyivZppJ5ysKDPA5Y1evUgh8pI4fJZ3CMAmD15+v1qxoqrGFR1zK7E/MencDGfXH5VFLj+0FZ23Ku446Yzj/69AEUKu8gid1BLAsWJx2rYksY2iFsm0AkE/8A1/c1BFbm7uRCAuwgbiBjC/4mt0RR2+CM8ZPJJP60AcXqWhy2xaSCNnQ/wnkr/j/9aqdpKRayQY43Bue3b/P4V6DPIJEwm0FASSR14rkNZsltZy8a7fMKg9ge/H5igCLSjGVcbgcnIJ68DOPpSRktc3Dkc+ZwB3wScfyqvpsrCeUr/FjoM49f0zVxf3WdpIxKxbJ68YH9aAKdy7SXTBQAdmAB60wx7U2k9Bu49f8AGn2uJb6Q7dx2nBI6f/XpJhtjCbctIPx9qAEtXxdQoowN3H0A6/zr0zTm/wCJdbZ/55L/ACFeY2gzqEZznaSMj2Br0/T8f2dbcf8ALJf5CgDmPGpX7Swb7phjyf8AgbVyExjVVRP4c4PqD0rrfG7YuHxjPkx9T/tNXIx+WvEhOW4x6f54oAPNVnR2U/NkkdvT+dL50meVJOc5x2xwPakKPI3mgYY/OMcnr/8ArpPMBVi6jc3O4/0oAl3W7pjawbHzOTkk+3+eKRJSJQdgDfdU9CD2z+lQlfLcKV3DqCO9WNxMfKBs5A2nBOexFAGn4f8ANl1VRLxnLsvXrxXZ4CxLwBk5I+vT8sVyHhRGn1RpZM/u4+MDueldjMM7emBKF/AUAUWZhPHGrYJJxk/7RH9DWk2DEQB83GB/TH44rB1KfbqsaDdggt+jf410CfMB2LLkZ7UAcrrFqkUgbccNjCn+7gdPx/nU+qA/YfMAyXbft6E55/nj8qua1DvtApzgOueO2eKr6kVFn8yqxyFBcdOOv5LQByErMF2SbiAuFBzxUbFnGW+YkYDMentW632MqxV045ZA4A+opVS0YYmlUqfuOzAlT6MD/OgDEjwk8WHIbcMsR05qIIZHVUQhGbAPqa1bq0iWQS27KjghiAcg4PUf4VnBZFJiCsufv7j/AJ9qALGlosmp2iHG3zVIHsDnNdqkv+kXSFsbXGT9RXIeHVR9dtlwcfNkj2B5rrIWZNQm24O+Mtk+xB/rQBdjAlgl2kA8/h7/ANayYNOQ6mxU4g+UmMdRgdD+NbNpLvdy2Sx5AxjHtSWsCwyvKeGkJJOc/T+QoAkdQ5CqjFVGOB3H+RSTTBbdwc7gGIBGO9NLuG/dOybiScYwMn3/AAqK4IMDmRyxKFevGcf/AK6AGaQ2+2imY8FlODwRwP8A69Y3jC0Vkjn5BXIJ74J/xH61oaHcxpYIrt8y7sjqepxx+VO1mNrvT3CxNvOdu/A/r7CgDiURInQLjzN3OePpio2zJAu0YO7nJ68Dp+OafCY/tCqWO8uAWPUH/JpGlLImwHKschR06f5/KgBHCxNKEx93AJ4IxxVjR0R9QRnbcwUsCcde3XvVOMjDKB8xTk57+lWNMH7132MVVDux3z05oA1fKNzqcMKkg5yWGOR/+umoJZJY0UbpGQuCfcnqP89Ku6VDbw6LczRFfO8piCcnb1OPwq7ZW/lzqZAgKxgIR2A4oA0bCzW0hAHL45z1Ynv+tV9anMVuGDcb9pPPoT/SnjdtG/KnIbK8g+v49az9XZvsaM5JzMDyMdc/0oA0LchYyifdK7Rn24rK12PzbMuFyMZA7gj/APVWjp3zqDkdz+v/ANaqeqoX06UekZPBxnH/ANegDmbJ/s4D7gA7FCcZ7DH49Oau3QWaCToG++BnHbrj8v1qnO6K0b7MCIqcA54DEcmr8rLiPLj5tw55zyf/AGUn8qAKenghZJDgDOevOQBj+dVpc7xISfvE4HbjgfhVu0TMJj3Y3Md/PRO4/Eg/kKikIe4EYCjaCxAHAODx+ooALNRHdwrnoCTn8f8ACvSdOJ/s21/65J/IV5najzL9HB45/rXpmnj/AIl1tn/nkv8AIUAcv422/aTu6eVH/wChNXIRrlxwWUnA5xniuy8Zqr3PJwFiVj7jc1cmsRMbOnAjOTz1H+OM0AIjkszdgp+90B7/AKmmPt4YDcABzyc//WpYwZGVVUPuyWyeM+lTkpHGd8DOMgBtwGD6Y60AVyzBdj9APvHn/wDWKWK2lccEohHJcY4qWO7EYz9nBOOOT09P/wBdSNqcjEZtodq9FKdP1oA3vCUCRrcypIW+ZRnseo/qK6KVs22epaTI+pNYnhWRprKe4dFBEgUCPjoM/wBf0rSmLSwfvZvKjOQoi5PH+RQBlz+Vc66ORvMYKfNxkMePyroLUsIPKYYdWIGfSuWjhebUZ2PVeCR16ZB9j1ro7GZ3RUlb98o4YfxigBL9BJaOAc7ht47/AOcVi6o4MabuQGB5PU45/wAK6CVf3Z3D5Vycfhx/OsCdHa2jHBeJ8YP6f1oAovJbttkW6RJAQxww6/4GpEmsbhR5s0aMuT1HPuD/AErAvIWtruSMkqScgDgVXb5UBJOOmDQB0LiAK6l0boQMjI9we4/WoZoLeYNgIj7QGCdfqPX3H+TkWxPnwtlgu8dOuBTmhMShnjcKcEEr17/yoA3PDdpMmpvIHTbGmBj+LPHHvW1BJjV1TY4Z42XBHXjOffsM+1c/oN1cwbooCoDnewYcHsB2PetzRL1bnUJVeJYpY4mLFQNvUcj8qANSz+cSn7pwMAdfX+tT2yyB3eQg8fLj0HTPvxVe2VzHKw6jIx05FWYJVnjMi/d5HIx7UAU3dxIY9jbgcLtHB7d+lLdoRClt0+UBueg75NSMQXeUAklsZ7mi7DCEhuZZm24/2c80Ac7ZXKWE1xI4dWf51Cfe+Yn5R6dBU9/rc9uI4zZoiMufmkJOO5NVrhFk8USBeViAjx78Z/XNU/EEo8zcBnjA57dP6UAZIkV9QLrhIw+5Rjtml5aJeBhnYjb7AVGjNmNc4IbJ9ufSnSsEtVVM4LsB69B/jQA07UJAHzD9Oa1rQLFoqSKPvyMr5PQ4BA/SslZQYnYKCznJyOmKv6ROZWNiY/PExDEd8jn/ABoA2iu+1s7WOJDghWfH+ySwBrWhUS2zbhtb7o46cf8A66ybdZBdwpK37uMZKHgLkYAz71uqWSVpAcD5SR26UAKrFkBzu4AKg/erM1fMlrKgAaRiW46KB/8AqNXvKjkBcOUX+Jd2M/h1rL1KQTRNbW52wAfvHPVgPr70AaGjOfscTugG9cgD0/yaivAGimjJxgFfrnOP5VR0h3khUHzEONoY42gdAM9RV643SxkDBk8vI+YHI7HP1FAHGXWHR2XOCflHt/kVobNscDbgoDKuQc5BB5qjOQZHAPCrjA+tXYWaPTl3MASg2+oHzUAM3yQ22wgFQeBu6sec/kaq2zBRK/VmAx6gZ/8A1VZvnaZkXIy3JwOBnP8AQioY8EmTgKrYAOOAB/j/ACoAdbFVu4gnQ/dHtjmvSdOOdNtcj/lkv8hXmFmf9MQgDA4H5f8A169N04D+zbXn/lkn8hQBzfjB9t8cjI8hOOn8TVy0t38z+WAFkXBAXofr64rpvGm0Xjbhn9wn/obVyW+EBBtb2wwoAntphFaGM7dznIbHII6U97nz08pyCQA3I5yPeoX2iXc24EDoOe/SnQ+S8md7kgc/Jn+ZHrQA7akcgaX7mDx045OKbcKsjEoM4BX8QKluSgiDPlF3EZ8sHP4U2LywjOkpc5P/ACzC84oA0/DF4tmXt5h8kpHB+p4P1FdPbLLNJgExxc/OONw6j+dcPbSlcSAEHcOAODWpcazcTQgWrGOMcs+35gT6fkeaANDUAthqEE9rNH5pyGRnySPU5/zzWhFdqyRt5DJKfuuG/wAjH+Nc+9sggS5tlBdefmG7d65ras79ZEDzQR7CMb4ju591PI9qANBRcOhEkadeuQMD3HrWZcbWmvLcHIC5H94cdR+YrSLAjdCisTghtuAPX+VZt3tt7+KHdlpVZWYgHkckfkaAOQuld7uNXJLK207uTjPTP40+8QPBgJ8wJzjtx/ia1Net2R/tSkhS5VwDjJ9azn2eW21WzljwenOBxQBHBErW6ttGVZj+oxV28kWaxVxJlQAAMAdFxVSLPk5cO5HQ5AOc9/WmS4j5AeMDPIORQBZ0bfvcHIb5eh7EGug8PD/R725XALuI/wABzx+dYOnsNlzIDnaqHB78Hmur0SBYdEhU43SkyEkdcgGgCxCWW2kSUDr2PB45qz56EF40LD1/L/CqbENbSLtUcnjHGM//AFqswoqJ9njwVUbVBPUUARqszujshxuHBI60rO7yTTMuTGu2MZ/zzn+VRxqwcIucEj5dxODxSahKtjBJJHj5I8g+pwSPyGTQBgwRtDqV3PJ95ThueprFvpGmnMgjZ1J4ABPArTuD5NgwJGSC7gepPArEwjBEZGIznAcZ/lQAnlyo5fY+C4bbzngnr6U5kbAkeNjyc8c9B27UuAcArOFA6A5PX+KiXG1CRKAM/d6jgdfegCu4AkKgj5cgH25qzYXS2V0jruU4xuHXB6Ee9IzMJHVJJlXAyEGV6fWnW8TzXkcaNJuYqBhM5+vPFAHU2ETRQLJO5Z5WLEuCSOcD8Rg1qPu2iRU3EjpnkfhUN3G0t7kciNcAdj1/wpImViQm5doyVGc/XHNAA8FzcPtlwqZ5VSc/jVDUJI0gkt4R8q/6x8DoKukmZiiudhwCQTk+3YfzrK1aJhEkARUVmxs7k+p/X2oAs2GpWS26xNFJFCPlDy4Ib8u/1pdRbyY2ktpAysOmcdj0Pp3rM1BxBarAOc8cHr7/AOfWs6GVktpoScpFyM+p9PSgCtcrsLqhLHdjOfTp/Or0vk21jGXXfIEUAZx15/qP8mq9nEz3sCqo55Bbsc5H9BVnVR8sYjxtbJAAxnJwD+XH4UAErgTNcBFC7MgehI4/HFVpJNsKqCPuZPGOvP8Aj+dPvCVt1C7cYAznjpx+n86gmcC2jUKRkEjPU+/6UAFgFEkQAOSSa9Q05c6ban/pin8hXmNmM3EGexHX6GvTNPP/ABLrb/rkn8hQBzXjPm8bBXcYIwN3Q/O1cqscm3mOFuBgYGa6jxqu66YH/ngn/obVx/lSHnGR7UAWFbLk7lBIJ2sOnWpigGBEEwATnCj+Zqn5bFdqsAM9G4P608mdFClFIPfGTQBO0jNGqKI2Yc4YDHX8qY0rDO4RqvzfcAFA2PJtDoobAHGMH3GasPaT7WdXD78hhnnH+HFAFWKRieGG3dyMrWpo0a3UU8I5lJAwpHC85/z9KzgkzsY1dEcfLtI5bjp/Or2mG9hvPJ4TzSqFkGCefpQBatHFtcvbGQMrKcED5c9xV7THmhnaN3JXBZVb5gVHDLj8cj6Gob+yISMxD7hOV7kEn/PNXktmmhXYxjlTlcZyD69PegDQ81ot0aRBCRgOnQ8Y5H4Vg6ygiuEkhbfJAA2QOpyev5VdXVGh2RTIkLfxMeUI/pz+FZl3ctc38sQI3NhCV6HAP+JoAdrU7PpiOHZkcgjb1OfX8gKw2lif5WC8dGJODz/+url8JPIjTcNoY4Ayc/l+P5mqvmMB81r06kjt+I9qAImP8JZghOM5PHtzQpZuIvMY5yQg6D1qwjRgERTFARyHbK0pjibrJCzH0bb79hj86AJbMubS5WPcSSBknrgGuwjm8q1hFsVliVflYHpXNwSRQW0SoWbzZPm3HJyeOv4frWVFLdWchME7RnrgNkH8KAO4m/d2T7gAURnbPtyT/OraukgVlbjGQ3qMHj+VcTL4gv5rKa2uAjCRdu/GCAe/pVhfFU0NtFHBZxgoqqzM2c4GPwoA6czrGeA5dRggDnp61m+JbnyLDyXI82fIHtzyfyGKxpPEWoyyEqIoueqITjP1NZ91LNO5kuZWlY/xMeg/pQAsk73CICz9MNg/h/SkMavlhc8AYIdcH+VWdFgWZZvMkhRdygeZg/kK247GI8BMoB99U4+uWoA5/wCz+YpI3nHUgq+cVI1rM8nljdwQxzFkD9PatllhUugcMc4KeZu/QfyqqJlW5l2xxqu1cHC/L16ZzQBnCwcJw8TD143fTkA1r6FpLwakJ5WjYRhnUDGd3bp2qi2qxlfLQSqwOMBs5H4CrOjXTCW8kYhYztBJIyp5x9BwaANG2ma4vrqLcV2MFyf4jyf8KvOyBQzjEp6Ko+Zj64rH0DcFuHYEGQhmPoTk1qT3sFsd0rBZT02EMxPtj/GgBL2Ty7YteXXkg9IkJH4HuTWIm0yvebFSML8mARx6nPNaL27Tz+fcAB9y4HXauCMfr+dZOolyUtY/kVjtY56gUAVwr3W+6l5AB2g9/T+VU7RWkhkBP35AD/j+WfzrRuJFTS3TlZt2xgox3/qKovtjiCcAqcgjjJwMcUASW7nzryREAAXHHAHI4z+H6U66/dzLn1PU9hwM/kfzohQGyjRWG+RwTxyOT/Qj9affL++ZXZcuwVu+D1P6nH4UAU58gLGc8A5zz246UyNfMRG3DABx9R0FExLXLnnPXH4U2A7ldSfu8D35oAlsSDdx85G4kYr07Tsf2bbf9ck/kK8w09s3MXXg16bpw/4l1r/1yT+QoA5nxqFNyxIz+5T/ANDauQBlXK/Mwz0Jxg/nXY+NVBmYkf8ALFOc4/iauRDoFA8rbnB3ZOc0AODeZkqiHqeck/nTSqoN28xsfrz+OKcqjdmOQsSe/Y04mTC79rBRjAXp/n+lAEO52YYkBTPfoKeoZF3eYp3AAbG5FTxoQMmBZUfgnoe3ftSrCrksFaIEZwMc+nNAEZDyHITcmOrMB/8AWqSxuGtb2KST7sbj5S+cU8W0DN+5nRcAsRuIA/Hn+dWIoWI+VmYLzhTvz/KgDqMhxCfLYk4LZPJJ61LsCKMIFZhxk9B9Kq24JMKMuSRvO4/N0/8A11fUEIOSoYdCAKAMPUIQT5OFOR6c/wCcms6yRZblmBBBf5FA3cduB/WtLVZAiXL5yWIjU55H+TTdGhOxQGbpkD2oAq6rbSMsKocMu4kgHhvTiqcNlc7UKEMGGCwG4fn1/SuiljD3EcZEmGyu1Dg9+/pV2O2x8xt49p7y5c/XBGKAOch0l5F/492kYgEhFI7/AE4rRXSTGS0kMaYGBvcgn8AwFabmFEbCGVs4IEYx9O1UZLp/MISCINxlFOG/HaPSgDOvtNfyVVGEgBDYVcAEfzH45rJu4nikUSKEb72ByPWuhkMgYefNHC7c4STBP4nJrE1Zla7ypLIe5JOePU0AZ0ybcAAbSCKhj/5aR9+uKtXGNhXHNUzlZxzuJ64oAtQgNGe5HoM8elLKAGPt7cimQkq3ynHfH9Kml5LA5I7c0AX9AlMMN0wXOSDjoTU1zfq8hD2rgMMgknj1P0rIt5CizL95jjAzjse/50zLNJ/r1OBjO4/lnHpmgC4963mMyzrgg4AJx9AMdelVXkxGCijOerrk8fhjvSNG4wXkRR0f5sE57H1NTABBvdkRAu7auRuz0xmgCFk+RFaTazHkbcf4f5xW5o9pENKumWTd5rbWbHXH/wC1WJ9oCgzoioWbAOeQO59a6bT1K6FapkKXy5z3yRjH0oAyUjxcLC4JVh8uc4/zirtvbIsKKQAVcnp71DqUbxyeeI5QVbOdvy57/pV2GQNGVycN84YehAoA0djFGG7OenH+c5rKntR9rRiCTyo3fhmtWJS0I3MwJ4LBuD+PBqpc4FxC3zKvbHHXqTQBh3wxqSuu0qvzMMEkkdKqTsZZlijXezAKSB36k1NqEu2WRcAsRt5Ht1qHTmdGnnQgMq4GTjvj/CgCeedzeRRAqoX5CFHQdD/X9KZfsVmCoNuxyVyPU559+hptjF51+G34WMZdmOcdqTUGZ3aUPn5wc+pH/wBagCKQbbvcwIRgQpxnOf8A9dMhH+kNFnGR1/z70s2RFAzZyf06gfpSXGUnWZR8rEEdceuP50ALY5F6i45ySPyr1DTT/wAS21/65J/IV5pbhRqEWOQc4+nP+fwr0vTj/wAS21/65J39hQBzvjFtsr/MBmFOT/vNXKKJsYwuemOeldV4x5uiOeYU6f7zVzMQjQYZnBPQg4znrQAxoGTDPGE46Ein7gGVkCMMYIZc/ritCC3c/wDHuIpO22XHH5VdjAjhMcsaLk9IgQPzzQBnxWTSfvcQDP8AcmVcdO+f881bgs1kcItu1wc5yJtwU/gK0YoY0jJEU00vRSPmU/rUnlSMzAx+UoHKiLBGe/yk0AVl0yONRJIPKK9wGPPb2qyBGsYZozcsF6yY4H5e1SLa2luodyVOT882FB/PtUU95vjMcTIOMHy1P9BQBNbqPNDE5K8Z9AB/+qrpGWLNgKoJxjv/AJ7VWiUxsIzknac5OMEn/P5VZuXBtmwQQw280Actq773giYZDEyNjr1rUsdqIm0hkbGGx+HNZV+PMu3CnAjwmT9P/wBdX7MtFAki7QjHn0PHNAFuSTybmN2fYAc78fWkuZQ+Swdy3BBzjP4Z/wA5pkjlp4isWWzyWA44J78etNYv5bCIGMD727AwSTjp9aAKlzt3ESK4KngKeOn1/rVc3MUSk+VKmRnbggD86J12FiWR8Lu3byp/z71QdNwBKzMGI4LcD1780ATNPL8xG07vm2mQ/wCP9aq3kglUNt27exzz+dSKIgD+4YA9G3D8Ov09qS8DPCcsWJxjLAj9PrQBWcjYcDjGSfSoYEEt4i8bdpz/AN8mlDbkG48Cn2GRqCEIWYBhtAz2x/WgCMAxS7G6qcAVYkIKKQenf0FNvx/pTsp+8d30PT09aFPmQEAHIwPrQA2AI8j7yEAAPIyPSniSNH2oXQDupGWHv6VDGT5oUJvY8AVYDyFioaNGb+7/ACzQAg8hlWUQyEnIWPu3v05pplZ5chQpA5YnJXntQWjLmRpHlYcZ3YB9ASfX8OKajtOxEEaIE+Y8dP8A69AA2xnSU/Ov8KOcs3ua7ObKKkOcCKMLwOnH0rltOgD6pbCYs0jOCUB+6Pf8BXS3chmZncgKxyAc4NAGPqAEgYtIzEjAVDkfQnv+FP0SUPbmPklMjA54/wAn9KbeNmMiI+Wv3TKcc+wx0FV9COy/Iydr/j7f1oA6hFJjPPAOe/f/ACaqagQNj46ckdh2q3EeXRgBg9/8/WquoDdEQfm2qzYHsRx+lAHK6gd125J3ZZgoH+frUtxILa3WFQqBCN/y/Nz65598e/tScW0r3TPmQk4VONuT1qi++4n2LtHOM9Afc0AaGlIJIp2ztPUH+8ew/Mk/hVW6bfEAvAHb8Tgfkav25WCNIYgA6As53Z3Hpj8zWbc4COmNvIYc+5FACnL2K7R93I/rTo5Fkh2bcDbzn19P5miDD2ZAOBkZyeOhqvHkRhj8wHJ56UAWbDIvFRxg/wD669O04A6ba8/8sk/kK8ztQJbiJxnzB1wOOlel6cf+Jba/9cl/kKAOf8VoXviBn/UL0/3mrCjkSAriIySdDkHA/LNbfi4/6dt2lswrwP8AeasG2VCAsrfID/ext+nrQBPI9zJGQIUjUDpnDfz/ABqxZ2RJDvLGBnuCxzj1IpYJrS3wscRlUjj/AOvRc30gTKyRogU435B/LvQBoLHEo8sHdKvICoE/EDHFSD7VES5EgLHhldSTz7nArBF3OZSEMLgKNzBcAe/FCmWZ2U3QHc4cgD8etAGjLLHGQ100hJ5wqqcY9TUltObh0iiYokjgZA+b68CswlEby0mGT3YAhf0561q6UHM4aafzAFJXHGeCO/19KANODEsjSlSSwB56f55p94wjixu5RS2T602JjFGXIJbJ2qD1NZmt3IghZJHzLMPmH91f8igChZL9oNxuBXpIMnjGf/rj8q0LRkEKhQQF5O5evpVXS1WeGdImOxSpOT6k8Dt+XpV8KFtVQZwx/rigCuikiLcELMWbDcDp7fWmsgWZEWFo5xkgo2QfzH6+9W2CG95xtSPaBtyScgkflUcsUoAG9164BjGfzBoApzicAG8eRUPQgbh+p/kKz5Gh3FkujuJ6gEn88VuPAscBa4klOB77T+Gfes5A1yTsWLbgf6xegz65NAGcTiQKFaYKcHO7P0HOKbL5ZibbE0bAd3B5yOKtXEJV2je4SLOQU3Nj/wDVURhDx7UdHULtOAfkH40AZmNrsABjGRSW5Iu0YgkZ45xnj3pxAUFTwV6ZojLC4jIxnIxuOAaAJboBURliAjUlc9z9T0z9KhVijh+So6jvVq5G+Lc4yc5G0lgvsSTVOJ8AqRnBoAkbYJVY7ivI+UcmnsxT/VQpHnjfIc9sf5xULLsC4PIPX3qwVjDH9205xjPIFAEQgkkiO6WMJk4J4Ge/Hr/9apGl8xHYuBGgACKcf56ZpkgM748rCqMbUP55/GmymMv5KqSmcFzzzjrQBLpUzSatDksA2QT9QR2rqH+VBJ5YcAE8jHNcvp7iK5hZlZ2MgRV64/CusjIVmiJ6ZIPt/n+dAGXc+bcMFbCRjJOP8azba6C6rGY1+UcAgdPete8il3MpYZAwMDgDHpXOOxguHdSVYPkAnlsE0Adw4PmJKOrEdKbcKzSRHkg5GPbGKjsphPAUUAlSCeeADRKQ0qxhyQMrnoM44FAHHXjkTND1YYQknPTip4I1tyZSdzDAQDp9anvXjt7iQRxhZOpkJ55xjHpVEl5Q8zNwDjd1GfSgC1ZTCS+Mkh4TBYnoT07fXP4VFqADlvlbOeCfrwKZGwESCNfvy8n+8B7/AFzV29++qqqEheGVt2eM4/8ArUAU7CTbCFJHzNkgnjPb+dNYDziFVV3DaQen1qEsFuCuRtBzgH3qa5IaISA4YckDse4FAC6ezR3kaMMc9u/FenacR/Z1rx/yyX+QrzSyYS3Ktlieo5zjivStPx/Z1rnn90v8hQBzvi75b7IKg+SvJHT5mrCS7b5UjDu2OD1H6dK3PF5U3h3KWxCmBnGfmauaQZjIQLEc43Ekk/hQBfS5ECh3TLnsCR+f/wCuoHmDfMxgGT0Kk59etRoZFG0HLjJYtkfkP8KsQRo3zGDzGzzg/wBSP60ANe4lcYVIfmIwYxtzj3709LfzCxZirEHPOS34DOKti40/Y2VjXIA3tyxx6ZOTVJ/LaQmJiwb+EPyeep5FAFyMMAqyWseAcAqfmJ9OK0NIiRLkkLsPlk4JBA/Ks+3t5Am+4leGEZwjZxx2/wD1VqWkwFxwQFKkglCM5xjqaALolWK1MrAuygkdvp+FYN9E5jknuGzIx5YjgDrW2HLQrEckMp5x3z/OsnVCrThVk2hfTvjjGO/U0AP0Q+THcAMGAChXx1AJJ61etQHAAA+Vjzjq1ZltLA0DjzQpJHPIOPxzVtVYwssbuwORkgHg57546mgB9m4d7h+oY4XI4/P8RUlws9tnfOrg4BUj7vtjvVeyEaLIJZXKbgPkJIJAweRWhGIpkwkTJJziTG3P9aAM24tY3iMxAZRk8gAD8MZPaqMkHmMdjskRAG7G76n/ACa2pkuIWy0kaxdceXvP17VCY5WiHkrHIp5Den4UAZKQLsykscgIHylT+XWkkUlWWRE4BH7tm4P54qSZZBu8xfK2t1DEY/CgJPtKwuJw2erEdfbvQBgTcAZ69OeDn/OaS3kH26F3XcueQPU1aurSeKTa8WWbJXg8j8eRSafatNOzsGXySGAHO7/OKALs0QlDpHE8StnqMg546jpzWOw5yoOe4/SugkIEnCyA+pYkKPbn+dYMob7Q5HGHz9PyoASRsAYOcDrV+SPzWLCOR1Pc9P0rOdfmYtgHtj0rQVZiFO9t7IABjGenvQBDOsnPmum0kAKG4A9vpUeV5MBKOO+P1GOlWzA4cpK8bbOhdSceuccE/jUTQMIxJ5qIh6MMjP4elAESyJHcReWxJiYbdv4nOa60YScBT0Y5IHX/AArlfvt5aPEEPck9+/TJ9K6cYeJRnODjGMZzQBFeSACQjnjByPbrXLJG0jM25VTIzIQT+Ga3r2XbFL13cjvnjisF7h5Qdo2pkk88fl+VAHS2kjQIkq/dWIL6buOKsqSYFkIPztnpgc//AF/51QtRI+nW7bQqbQWIPX0/TitJwAkeB054HTj/APVQBymsSFbqZATln+Ynucf5/OoZQwtIYUGT97jqCe1TXkYl1GVpWAUEAAdWPtVdme6uDsxnnnP60AWbDETMUc5jTO4DoSe3v2pY5y14CW3Yy5Yjlv8A9dDFbaxCxsG3ZJde+P8A9dUMkKJcEjoVz0oAkvoCspfK7Tx8vanW8px5ZIG8k9evpTxmW0XaQWA6dyP8OKZEFLLKSFcjhe3/ANagB1oPLvowM7TnB/CvT9O/5Btrn/nkn8hXmVi+LpY3HTOMV6bpoxptrz/yyX+QoA53xWjSX5VOvkL2/wBpqwobeNAzTOwI6EnAz+X+cCtvxdI0d8WH/PBe/wDtNXMhhNhT5kpHJAyP6UAaqzxyxqEjiCpjknJ+nFRzXm0sscakAYDBufWs1SoJBZVHTZkkk+5/z1pcEJuLBY+vlg5Bx7/0zQBYJlZisxABIIXcTxnpgdfzpyskRw6qvcIFJz+ByAelVT5oUmeJmjP8WSAPYZNTWq+ZIMEqhPG0/dz1GT7UAadreAbVijbKnG0gkfiRj1rRVgzt9oCRsSoUJxznjr0P86rW4jwNiSyY+8hdiB+Aqyn3nQJENw6K2W6fhQBYCSf6yOVmYjChQGIGSeo4rHmTbPiUByFIYHJxz1OOnfuao/Z5ktmmgllVs4YBsbhWysICA+dIgxuCY6j144/OgCq/mXVhLE0kciYwuMj6cVWt7EwXEEm4kO+CpbAIx3q3czMkQa1hLgHLoCP0xVf7Za/ZSd7M6ttVc5b/APUKANlliCGQyRhB3PsfUdvzoaCMy5ZBGueCE6/j6cVnW9zcadbIbsCWNiRkk7lz/OriXkdyAFeI7j92RjkfgRQBcjdXCrFOPLH8AYLn3yMe9UJ4IvOLq20tyMkuPrxxVmEQp+6IEg6tnp609gLRcNOCj4JVn6fT2oAzZkY7RuMy8Hase38+KiW3cHzDbshOQTLkhfp09PStGVothcNFCoyMKorNlvUWVQCxOeZcdP8ACgCaOBWlBMzSsOenCmqsaRpd3KszMMDBTPP4Dr19RTLndYOZoJy4YfvFJySPY1BDcA3aT5RVYkLG3OM55P4igC2ZoIju8xipHcsM/wA6p3EMUsLyqNsrdAOvX2qzNIUUu8gRucbFyV/HrToH3KxVpJGJGGdh834ev+FAFQ2a2t1GpLMGTnqxH4c+tEjyOXZnYIM7cPtOQfb+tXLyWGS/ieN1zggnPQkdMVHKWE6bAkjAAnKD/wCvQBQRAzbmdhnldx3Z/Dv3pfIeQb2hUjGScBatO8gbfNbQLnkEnb1H/wCuoHVZmxLv3DpsPygfjQBA+diBGQIBwsYyf/1mtc6lZy73lcwORyhUn69KzPKQBlRVYHHLNnHuMVbsbSKRTuUpz95/88ZzQBHcz2p8zZKHbGBjJyefX8KzSrIvzDaBk45Az2FSzxhZZAoI+YgFT2BxSCIj5pGJOMjBJOPU54FAG/pq7bCKNjjegYEHg89P6VJcXIES7m/iIwPpWbYaw0YRJYCYo+AV6qP8+9Sy6vC7MsKSggE5bABz9KAMqXcbsFgqqvJJ7Z7/AF5qMuTG5Z2ESnCAd/8A61OkeSaYy+UEz/Ewz+XvQYnkdHdXJPTeeCD3oAbIX/stPlAG4kkE98VWU4G0/wCrY84NXSdwliLh2ILOe3bGKjiQFNzQ4GCFTOcn160ALagxu7sQqKMKcdT6Ux0WbdIg2v1IJzSO7OHjYCMD+EDpzmi3+SRDncuSduegoAmsijXSFyS5HDdOcfrXptgv/EvthjOIlH6CvM7RWa7DRt8qk/LnoMV6Xp5/4l1t3/dL/IUAcz4x3G7IQkN9nXn/AIGa5XIjAzKSxX7o7exrp/GQP2phu/5YJ/6Ga5XcUOArbuOCcfoKAHsSdpKgZ6PgjA9BUqGNmLSONxxg7h/gcVEGlLt5gVSfXIyemOKcJIMEFMtjHBPP5UATofLckct7qTz/AFqytzdF8lmT5uG2np2P+c1RTy2Kg+UQB0fcP881Yt1uJCfLLYHsTg+3f+tAGtCGIUyETSsMEbcHHHrTppFjt3BzGw4JA+VeOmAearL5YXbHGHd+udwb9RUF7tt4lbZwwK4Ldz3x2/8ArUAaXmKbVml2Rhkzj3x1qK0ubSaNCEd5oxtC7jk8dR69Ko6e1osH2iffLKAQEB6//qqMySpK1zFCEjJ+52x/OgC7qjzs6SWu5Nq/d27Wx9PxrCklnM3mMGEmf4RiuhinV0Y+WqE/wljk8/qKr3NlBMMwmJR3Ge/pnPrQBmLfzJs3szKjbgGOSfrT49Q2q2FQuxLZHGDxUEqbDjGA3XvTFVlH3AVOOTx/9agDrtMvPtFuqklpAMMhYjnHXj/PNWS625JaJozkAbCWA9++K5K1laIgpIAcdhn0rYEkKWw3yQTSdw2AfpwKAF1Od2mSS3j8+MD5lA7n1FYs11LL5yKgCyfeUDpXQQ3UDkrtKEN8q7iExxjgcn8Kju7MyoXEIUd2L+vPFAHOOr8NIc474yf1pu3GGB564ArVktvKOcswx97HA/GqkkJbB3KDjABPPNAD7XUZIG2uwK5yRg/Nz39atfajOyZKxRmQDaqg7f8AP071lumMn5mIJHAoDMjFs7RkcZI70AW7hLMyTD5lx9wgZIqONxIoGFyAcnccnp/jVhry18xmiQoHAzyM578Z/wA4rNkmzM0irtyeMf0oA3IVyu2RSAynBMY/XGc/jSMoRCyFnQElmPX06Z471WstRkRSrSMeMZyT/I0ya1RwfJmRGbqpbpx19vzNAFmEwo4EpADLuVs/y9KRbyO3jkhb5ozwroeorMuLaZPvc44AxmoArDjhgeR/+ugDT+cTJu2JlWC5yDzSiCFm5fDKc4y386zgHZt24Ar0wcdKtwtI0ZaVisY4Jz94/Tv2oA0beFR5kvlgjBAycnis+8tlhlVQ331JHr+PtVlZLm3h84FXR+Ag7df1qjcTLLKJQNv1NADECblLDIx16Kv+NOjLyM7yo0qt0QEgk9vwqVlI2bZzgn5VLAke9JJE8mftMybuGyCScn36UARkRIibo3PopIGPxps0dxNLuZSqr0GOn0z1/wD1U6MuGkEbCQsMAsB/9fBpUiYJvuImKDODnGT/AFxQBGxiRkXbumxywOCaTDF9rgID/d44NOXCR7ymA2RwDk0yFxlmdGYYwpJ6fjQBPCd98JAwwM9OO3pXpGnNnTbbjH7pP5CvNbKKRLld2Mc59BxXpWncabajj/Up/IUAc54v5uGAz/qVzggfxGuTRgAQAu7/AGcg11fi5Wa6IVSx8leAf9o1yxt58jFvKR3AU4FACeW23c74DDgbTz9PalhlORG8YZO7Y6Un2S5PWCXJOfukAVKsV4MCOGTaPVDzQBGjKVLLsC8bhGCG/l/nFWI5mZvMS5MYUcKQcjt0H1poik3fNBOzdRlSRmpfJuT8r2+5D6Rtx/8AqoAlVmXKK7y5BwwOR/8AW7VZliEsPl5YqRwrH5j71BF56ELBHMh6FiGOfY5p8is8Y89ZWc8FcEKD+GaAMple1lwPvqeOM855q0mpvjO0fL224x+v1FTXETyhRHHKcDaMRkDr1qk1rPglomHt5ZB+maAHQXkokVlk2gfLjIGPatOKaMqGcyH3HOKyRDNkMIHz67W/+vU8DTQsCsEmQD1Q/wAqALd4XcsSNoJ+84AJH4VnFNrHKZ9xyR+taMks0yKrxSIuOQsGP1+lVpojghY5WIPUqT+XFAFRDhQwK5HQNU6TmNgyN90c4phgnByYWzn+4aR4pmct5UhOcjCmgDVivGwAyIcDG5xn/HirkX+jqZGVst0KMMD26ZxXOxpOpJMDq3Y4arlq7xsoaNmXnrGSfr/+ugDX3QMfMeXfgY2gN6df17VUntZJVMscZCZ+6e/p1OaPtEh2skb5zg+arHj8QRSzyOcL5bSAdghUfoOaAKE0LEsrArzwc9arlSGJU8ZI68fWtZk86PYYfIXGcJknP9KpS2rpgLukBPPyHn29KAKjqnJUK3JGen4VGVUEfdUY4I6Z/KrIgnQl2t3ckAfcaoikxLeZFLk9wD/hQAyPdnYc8f7WKtRzyKcDbyeQTnn86r+RNgk27gZ+7tODQ0MueIHH/ADx+lAGpbXUCIVJ/enjjkH8MU24tmOZQsmG+6BwCT7ZqlGsqgZSRcegI/pUscksbgJFk9yyk+1ACZiREWZXVMDJ35z9P/r1KTbOoLShQRwpGNvt/n2oMQnRmkLc5ygjYj/61V2s5GLeVHIF/wBrOD/KgBk06op8lmyfvZ9+wqnkt1wd2ScAmrLWcy/8sHB9lP8AhimGGVSQ0bgntg8e1ABFM6ZOR1/i5/8A11YQwSjlQWJ4JYLj9MVXMcrv/q25A52GlEM/UQvyOQAaALDSGIMNyHjAB5A/oKiYEqC8qjOdo59vyoCTqFAgkOOxU4/KlaOVhiRJRnkhFPT6UANjaIKfMBLDgdgT9f8AGhppJGO7gHjceD+YqWOGZhtW3IC9Cynn8O9LsnU7PKbYeSCrYFABaMRMcNu4Pf2r0bTh/wAS217fuk/kK88tIpUl3PE3Trg8V6HYcafbDr+6X+VADZ9OtLyQSXEIdgNoOSOPwqP+wtMB/wCPUf8AfTf40UUAL/YWl9Tag/8AAm/xpP7D0wD5bUD6O3+NFFACro2n5/49/wDx9v8AGl/sTTe9t/4+3+NFFAC/2JpuP+Pb/wAfb/Gm/wBh6cR/x7/+Pt/jRRQA4aJpuf8Aj2/8fb/GhtC0w9bVf++m/wAaKKAD+w9M6/ZR/wB9N/jTW0PTSdv2VSPQs3+NFFAC/wBiaap4thz/ALTf4046HphHNqD/AMCb/GiigBg0LTN2fsq/99N/jT/7D0w8/ZR/303+NFFACf2HppGfso/Fm/xpP7F07kC2A/4E3+NFFACnRtOzn7Pz/vt/jTRoWmk5+zD/AL6P+NFFADv7D03H/HqP++m/xpf7E00/8u3/AI+3+NFFAA2h6YeTagk+rH/GmHQ9M7WiD8T/AI0UUAJ/YunZ/wCPVf8Avpv8acdE00Z/0Yc/7Tf40UUAINF03H/HsDn/AGj/AI0f2Hp3/PsP++j/AI0UUAH9iadx/ow/76b/ABpf7E07tb/+Pt/jRRQAn9iabj/j1Hp95v8AGmnQdM6/ZF/M/wCNFFACjQ9N5H2Uf99H/GlbQ9MA4tFyf9o/40UUAINC03/n0X/vo/40f2LpxOfsq/mf8aKKAD+xdNIz9kT8SaaNHsAABax8HPSiigBRo2nnk2qfgSKuKEjUIqgKowB7UUUAf//Z" alt="Ilustración de Los tres difuntos">
+        <div class="by">Cuento corto de Mario Mendoza Villalba</div>
+        <div class="hint">Desliza hacia arriba o usa los botones para leer.</div>
+      </div>
+    </section>
+
+    <section class="page" id="p1" data-page="1">
+  <article class="card">
+    <p>Alcides caminaba de madrugada por los caminos de Manguelito, todavía con los porros del fandango resonándole en la memoria. Los iba silbando despacio, procurando no perder una sola nota, como si el viento pudiera arrebatárselas antes de que terminaran de salir de sus labios.</p>
+  </article>
+  <div class="page-num">1 / 72</div>
+</section>
+<section class="page" id="p2" data-page="2">
+  <article class="card">
+    <p>Eran melodías recién vividas, pero también antiguas, aprendidas desde muchacho entre noches de corraleja y fiestas patronales; porros que parecían haber estado esperándolo toda la vida para volver a sonar en aquella madrugada. A sus abarcas se les adhería el polvo fino del camino balaustrado, humedecido por el rocío que, tendido sobre la sabana, levantaba una neblina baja entre los pastos.</p>
+  </article>
+  <div class="page-num">2 / 72</div>
+</section>
+<section class="page" id="p3" data-page="3">
+  <article class="card">
+    <p>La luna, inmóvil y serena, derramaba una claridad plateada que borraba los colores del paisaje y dejaba apenas el dibujo oscuro de los árboles, las cercas y los ranchos dormidos.</p>
+  </article>
+  <div class="page-num">3 / 72</div>
+</section>
+<section class="page" id="p4" data-page="4">
+  <article class="card">
+    <p>De cuando en cuando, el canto del burrococo quebraba el silencio con su lamento pausado, mientras el murmullo lejano del Bugre parecía acompañar los últimos acordes del fandango, como si el río también supiera silbarlos. A medida que se acercaba a la placita vieja, el enorme higo fue tomando forma entre la neblina.</p>
+  </article>
+  <div class="page-num">4 / 72</div>
+</section>
+<section class="page" id="p5" data-page="5">
+  <article class="card">
+    <p>Sus ramas, abiertas como los brazos de un anciano, proyectaban una sombra oscura sobre el camino. Debajo del árbol había dos hombres. No hablaban. Parecían esperar. Pensó que tal vez serían muchachos que venían del mismo fandango, pero aquellas figuras permanecían inmóviles, como si supieran exactamente a quién esperaban.</p>
+  </article>
+  <div class="page-num">5 / 72</div>
+</section>
+<section class="page" id="p6" data-page="6">
+  <article class="card">
+    <p>Cuando estuvo a unos cuantos pasos, una voz salió de la penumbra. —Ve, Alcides... al fin llegaste. Sintió un estremecimiento que no provenía del frío. Conocía esa voz. La había escuchado cientos de veces entre jornadas de pesca, viajes en burro y madrugadas de monte.</p>
+  </article>
+  <div class="page-num">6 / 72</div>
+</section>
+<section class="page" id="p7" data-page="7">
+  <article class="card">
+    <p>Era una voz enterrada muchos años atrás, una voz que la memoria conservaba intacta, y que dolía igual, aunque el tiempo hubiera borrado a su dueño. —¿Anselmo...? El hombre dio un paso hacia la claridad de la luna. Era él. El mismo bigote candelillo que contrastaba con una piel pálida y pecosa.</p>
+  </article>
+  <div class="page-num">7 / 72</div>
+</section>
+<section class="page" id="p8" data-page="8">
+  <article class="card">
+    <p>El mismo sombrero concha e’ jobo. La misma sonrisa ladeada. Solo había algo extraño: la ropa parecía recién salida del río. De la manga de su camisa caía, muy de vez en cuando, una gota que se perdía silenciosamente en el polvo del camino.</p>
+  </article>
+  <div class="page-num">8 / 72</div>
+</section>
+<section class="page" id="p9" data-page="9">
+  <article class="card">
+    <p>Alcides sintió que el pecho se le apretaba. No alcanzó a decir palabra cuando el otro hombre salió también de las sombras. —¿Y a mí no me vas a saludar? Aquella risa sí que era imposible de olvidar. Joaquín. Con el mismo rostro moreno y fuerte de cuando apenas pasaba los veinte años.</p>
+  </article>
+  <div class="page-num">9 / 72</div>
+</section>
+<section class="page" id="p10" data-page="10">
+  <article class="card">
+    <p>No tenía una sola cana. Los ojos le brillaban con la alegría de siempre. Se secaba la frente con un pañuelo, como si caminara bajo el sol del mediodía y no en el fresco de la madrugada. Los tres permanecieron mirándose durante un largo instante.</p>
+  </article>
+  <div class="page-num">10 / 72</div>
+</section>
+<section class="page" id="p11" data-page="11">
+  <article class="card">
+    <p>Hasta que Anselmo sonrió. —Hace rato te estamos esperando. Alcides tragó saliva. —Pero... ustedes... No encontró cómo terminar la frase. Joaquín le ahorró el esfuerzo. —Sí. Ya sabemos lo que vas a decir. Los dos amigos intercambiaron una mirada cómplice, de esas que solo tienen quienes han compartido media vida.</p>
+  </article>
+  <div class="page-num">11 / 72</div>
+</section>
+<section class="page" id="p12" data-page="12">
+  <article class="card">
+    <p>—¿Se acuerda de aquella promesa, Compadre? —preguntó Anselmo. Alcides frunció el ceño. Y entonces regresó el recuerdo. Tres muchachos acostados sobre el pasto, mirando las estrellas después de un fandango, jurando entre risas que, cuando llegara la hora, el primero que muriera esperaría a los otros.</p>
+  </article>
+  <div class="page-num">12 / 72</div>
+</section>
+<section class="page" id="p13" data-page="13">
+  <article class="card">
+    <p>Ninguno habría de emprender solo el camino al otro mundo. Una promesa de juventud. De esas que uno hace creyendo que la muerte queda demasiado lejos para tomarlas en serio. —Nosotros cumplimos —dijo Joaquín con una sonrisa tranquila—. Hace años estamos aquí, esperándote. Alcides sintió que el corazón le golpeaba las costillas.</p>
+  </article>
+  <div class="page-num">13 / 72</div>
+</section>
+<section class="page" id="p14" data-page="14">
+  <article class="card">
+    <p>Miró a uno. Miró al otro. Después dijo casi en un susurro: —Entonces... ¿yo también estoy muerto? Ninguno respondió enseguida. Fue Anselmo quien habló al cabo de un momento. —Mírese las manos, compa. Alcides levantó lentamente las dos manos hacia la luz de la luna.</p>
+  </article>
+  <div class="page-num">14 / 72</div>
+</section>
+<section class="page" id="p15" data-page="15">
+  <article class="card">
+    <p>Las contempló con extrañeza. Eran manos firmes, de piel lisa, fuertes como las de un hombre joven. ¿Qué?, ¿Qué tienen mis manos? ——Mire que ya no son como eran hace unas horas —dijo Joaquín—. ¿Recuerda cómo eran hace poco?</p>
+  </article>
+  <div class="page-num">15 / 72</div>
+</section>
+<section class="page" id="p16" data-page="16">
+  <article class="card">
+    <p>Aquellas manos nudosas que el trabajo había endurecido durante tantos años, que la vejez había cubierto de manchas, de venas hinchadas, y que habían sucumbido al temblor que viene con los años. Las abrió y las cerró varias veces, incapaz de apartar la vista de ellas.</p>
+  </article>
+  <div class="page-num">16 / 72</div>
+</section>
+<section class="page" id="p17" data-page="17">
+  <article class="card">
+    <p>—Hace unas horas... —murmuró—. Hace unas horas eran manos de viejo. Joaquín asintió. —Y ahora ya no. Alcides permaneció en silencio. Lo último que recordaba era el fandango. La música. Los tragos. Las risas. El camino de regreso bajo la luna. No recordaba ningún dolor.</p>
+  </article>
+  <div class="page-num">17 / 72</div>
+</section>
+<section class="page" id="p18" data-page="18">
+  <article class="card">
+    <p>Ninguna agonía. Ningún último aliento. Solo el regreso a casa. —La muerte casi nunca avisa cuándo termina de llegar —dijo Anselmo con serenidad—. Uno cree que sigue caminando... hasta que encuentra a quienes vienen a recibirlo, si tiene la suerte de haber querido tanto en vida, como para que alguien se tome el trabajo de esperarlo.</p>
+  </article>
+  <div class="page-num">18 / 72</div>
+</section>
+<section class="page" id="p19" data-page="19">
+  <article class="card">
+    <p>El silencio volvió a instalarse bajo el higo. Después Joaquín habló con la misma naturalidad con la que habría propuesto salir a pescar cualquier mañana. —Antes de irnos tenemos tiempo. —¿Tiempo para qué? —preguntó Alcides. —Para que piense bien si dejó algún asunto pendiente.</p>
+  </article>
+  <div class="page-num">19 / 72</div>
+</section>
+<section class="page" id="p20" data-page="20">
+  <article class="card">
+    <p>Nosotros ya arreglamos los nuestros hace mucho. No queremos que usted emprenda el viaje con cargas que todavía pueda soltar. Alcides bajó lentamente las manos. Por primera vez desde que llegó bajo el higo, dejó de mirar a sus amigos y volvió los ojos hacia el camino por donde había venido.</p>
+  </article>
+  <div class="page-num">20 / 72</div>
+</section>
+<section class="page" id="p21" data-page="21">
+  <article class="card">
+    <p>Sintió que toda su vida empezaba a desfilar frente a él, como si la madrugada hubiera abierto las puertas de la memoria. Alcides volvió a fijarse en sus dos amigos. Hasta ese momento el asombro no le había permitido mirarlos de verdad. Anselmo seguía dejando caer, de cuando en cuando, una gota de agua de la manga de la camisa.</p>
+  </article>
+  <div class="page-num">21 / 72</div>
+</section>
+<section class="page" id="p22" data-page="22">
+  <article class="card">
+    <p>No era mucha; apenas una gota solitaria que descendía hasta la punta de los dedos y terminaba perdiéndose en el polvo. El sombrero conservaba una humedad oscura alrededor del ala, como si acabara de salir del caño. Entonces lo recordó. Hacía ya más de treinta años.</p>
+  </article>
+  <div class="page-num">22 / 72</div>
+</section>
+<section class="page" id="p23" data-page="23">
+  <article class="card">
+    <p>Había sido una tarde de creciente. Anselmo pescaba en el Bugre. El agua venía traicionera, revuelta por las lluvias rio arriba, en las montañas de Tierralta. Nadie volvió a verlo con vida.</p>
+  </article>
+  <div class="page-num">23 / 72</div>
+</section>
+<section class="page" id="p24" data-page="24">
+  <article class="card">
+    <p>Lo encontraron dos días después, varios kilómetros río abajo, enredado con su propia atarraya, medio escondido entre matojos de oreja e’ mula que la corriente había amontonado junto a la orilla. Alcides cerró los ojos un instante. Todavía podía recordar el entierro. La viuda abrazada al ataúd.</p>
+  </article>
+  <div class="page-num">24 / 72</div>
+</section>
+<section class="page" id="p25" data-page="25">
+  <article class="card">
+    <p>Los hijos demasiado pequeños para comprender por qué el padre ya no despertaba. Y el silencio del pueblo durante varios días, como si hasta los gallos hubieran aprendido a cantar más despacio. Después miró a Joaquín. Seguía secándose la frente con el mismo pañuelo blanco.</p>
+  </article>
+  <div class="page-num">25 / 72</div>
+</section>
+<section class="page" id="p26" data-page="26">
+  <article class="card">
+    <p>No dejaba de sudar. El aire de la madrugada era fresco, pero en él persistía el calor de aquella fiebre. Quince años habían pasado desde entonces. Al principio nadie creyó que fuera grave. Una calentura, dijeron. Luego vinieron los escalofríos. El delirio. Las noches interminables en las que llamaba por personas que llevaban años muertas.</p>
+  </article>
+  <div class="page-num">26 / 72</div>
+</section>
+<section class="page" id="p27" data-page="27">
+  <article class="card">
+    <p>Cuando el médico llegó desde Cereté ya era demasiado tarde. Joaquín se fue consumiendo como una vela. Hasta que una madrugada dejó de respirar con la misma tranquilidad con la que ahora sonreía bajo el higo. Alcides sintió un nudo en la garganta. Había llorado a los dos.</p>
+  </article>
+  <div class="page-num">27 / 72</div>
+</section>
+<section class="page" id="p28" data-page="28">
+  <article class="card">
+    <p>Los había acompañado hasta el cementerio. Había echado un puñado de tierra sobre cada uno de sus ataúdes. Jamás imaginó que algún día serían ellos quienes vendrían a buscarlo. —La memoria también pesa —dijo Anselmo con voz tranquila. Alcides levantó la mirada. —Y pesa más cuando uno ya sabe que no tiene mañana —añadió Joaquín.</p>
+  </article>
+  <div class="page-num">28 / 72</div>
+</section>
+<section class="page" id="p29" data-page="29">
+  <article class="card">
+    <p>Ninguno de los tres habló durante unos momentos. Solo se oía el roce de la brisa entre las hojas del higo y el canto lejano del burrococo, perdido entre los potreros. Fue entonces cuando Alcides comenzó a revisar, uno por uno, los cajones de su memoria.</p>
+  </article>
+  <div class="page-num">29 / 72</div>
+</section>
+<section class="page" id="p30" data-page="30">
+  <article class="card">
+    <p>Al principio no encontró gran cosa. Toda una vida de trabajo terminaba cabiendo en unos cuantos recuerdos. Pensó en la casa. En los animales. En los hijos, ya hombres, cada uno con su familia. Nada de eso le pertenecía ya. La vida seguía andando sin pedirle permiso a nadie.</p>
+  </article>
+  <div class="page-num">30 / 72</div>
+</section>
+<section class="page" id="p31" data-page="31">
+  <article class="card">
+    <p>Creyó que estaba listo. Pero, de pronto, soltó una pequeña risa. —Ahora que lo pienso... sí dejé un asunto pendiente. Los otros dos lo miraron. —¿Se acuerdan de la puerca que me robó Ignacio Martínez? Los tres rieron. Aquella vieja historia seguía teniendo gracia después de tantos años.</p>
+  </article>
+  <div class="page-num">31 / 72</div>
+</section>
+<section class="page" id="p32" data-page="32">
+  <article class="card">
+    <p>—Siempre dije que algún día iba a cobrarme ese abuso. Miró sus manos jóvenes. Después volvió a mirar a sus amigos. Una sonrisa pícara le cruzó el rostro. —Y ahora que ya estoy muerto... no estaría mal aparecérmele esta noche y halarle las patas cuando esté dormido.</p>
+  </article>
+  <div class="page-num">32 / 72</div>
+</section>
+<section class="page" id="p33" data-page="33">
+  <article class="card">
+    <p>Aunque sea para que no vuelva a robarle un puerco a nadie. La carcajada de Joaquín retumbó bajo el higo. Hasta Anselmo, que siempre había sido el más serio de los tres, dejó escapar una sonrisa. Cuando las risas se apagaron, Alcides volvió a quedarse pensativo.</p>
+  </article>
+  <div class="page-num">33 / 72</div>
+</section>
+<section class="page" id="p34" data-page="34">
+  <article class="card">
+    <p>Había algo más. Algo mucho más antiguo que aquel puerco. Desde muchacho había querido bajar en una canoa por el Bugre sin detenerse nunca. Dejar que la corriente lo llevara, atravesar la Ciénaga Grande, seguir el curso del Sinú y descubrir con sus propios ojos el lugar donde el río terminaba abrazándose con el mar.</p>
+  </article>
+  <div class="page-num">34 / 72</div>
+</section>
+<section class="page" id="p35" data-page="35">
+  <article class="card">
+    <p>Siempre decía que lo haría cuando tuviera tiempo. Pero la siembra venía primero. Después las cosechas. Luego los hijos. Más tarde los nietos. Y así fueron pasando los años. El tiempo nunca faltó. Lo que siempre encontró fue una razón para dejar el viaje para después.</p>
+  </article>
+  <div class="page-num">35 / 72</div>
+</section>
+<section class="page" id="p36" data-page="36">
+  <article class="card">
+    <p>Suspiró. —Qué cosa tan rara es la vida... Uno pasa más tiempo aplazando los sueños que viviéndolos. Volvió a guardar silencio. Creyó haber terminado. Sin embargo, un último recuerdo golpeó suavemente la puerta de su conciencia. —También le quedé debiendo una plata al compadre Antonio.</p>
+  </article>
+  <div class="page-num">36 / 72</div>
+</section>
+<section class="page" id="p37" data-page="37">
+  <article class="card">
+    <p>No era mucho. Pero nunca se la había podido pagar. Bajó la cabeza. —Eso sí me da pena. Los tres dejaron atrás el higo y echaron a andar por el camino real. Ninguno parecía tener prisa. La madrugada seguía siendo la misma.</p>
+  </article>
+  <div class="page-num">37 / 72</div>
+</section>
+<section class="page" id="p38" data-page="38">
+  <article class="card">
+    <p>El rocío descansaba sobre los pastos y, de cuando en cuando, alguna luciérnaga encendía un instante la oscuridad antes de volver a apagarse. —Vamos primero donde Ignacio —dijo Alcides con una sonrisa traviesa. Joaquín soltó una carcajada. —Sabía que ese iba a ser el primero.</p>
+  </article>
+  <div class="page-num">38 / 72</div>
+</section>
+<section class="page" id="p39" data-page="39">
+  <article class="card">
+    <p>No tardaron en llegar. La casa permanecía a oscuras. Apenas un mechón agonizaba sobre la mesa de tabla rústica. Los puercos dormían en el chiquero, removiéndose de vez en cuando entre gruñidos. Alcides se frotó las manos. —Ahora sí va a saber quién soy.</p>
+  </article>
+  <div class="page-num">39 / 72</div>
+</section>
+<section class="page" id="p40" data-page="40">
+  <article class="card">
+    <p>Comenzó a caminar hacia la puerta. —Voy a halarle las patas cuando esté dormido. Le voy a hacer sonar las tejas de la cocina. Le voy a espantar los puercos para que se acuerde toda la vida de la marranita que me robó. Anselmo no se movió.</p>
+  </article>
+  <div class="page-num">40 / 72</div>
+</section>
+<section class="page" id="p41" data-page="41">
+  <article class="card">
+    <p>—¿Y después? Alcides se volvió. —¿Cómo que después? —Después del susto. Alcides se quedó pensando. Joaquín respondió por él. —Nada. Anselmo asintió despacio.</p>
+  </article>
+  <div class="page-num">41 / 72</div>
+</section>
+<section class="page" id="p42" data-page="42">
+  <article class="card">
+    <p>—Si usted se cobra con un susto, Ignacio ya no le deberá el puerco, porque estarán “a mano”, pero si usted no se desquita, compadre, ¿De quién será el asunto pendiente?, ¿Cómo podría un hombre pagarle una deuda a un difunto? El silencio cayó sobre los tres.</p>
+  </article>
+  <div class="page-num">42 / 72</div>
+</section>
+<section class="page" id="p43" data-page="43">
+  <article class="card">
+    <p>Alcides volvió a mirar la casa. Detrás de aquellas paredes dormiría un viejo parecido a él. Tal vez con dolores en las rodillas. Tal vez con nietos correteando durante el día. Quizá hasta arrepentido de muchas cosas. Pensó que, si se aparecía aquella noche, Ignacio moriría creyendo que los muertos vienen a cobrar cuentas.</p>
+  </article>
+  <div class="page-num">43 / 72</div>
+</section>
+<section class="page" id="p44" data-page="44">
+  <article class="card">
+    <p>Y no era cierto. Los muertos no necesitan nada. Los vivos sí. Suspiró. —Déjelo así. Que sea él quien luego tenga que enfrentarse a sus propias cargas, esta ya no es mía. Por primera vez desde que comenzó aquella caminata sintió que una molestia antigua se desprendía de su pecho sin hacer ruido.</p>
+  </article>
+  <div class="page-num">44 / 72</div>
+</section>
+<section class="page" id="p45" data-page="45">
+  <article class="card">
+    <p>Siguieron caminando. El camino los condujo hasta la casa del compadre Antonio. Ya clareaba el horizonte. Por la ventana abierta escapaba la luz amarillenta de una vela a medio consumir. Antonio permanecía sentado en una mecedora, con un tinto entre las manos. Parecía no haber dormido.</p>
+  </article>
+  <div class="page-num">45 / 72</div>
+</section>
+<section class="page" id="p46" data-page="46">
+  <article class="card">
+    <p>—Todavía madruga igual que antes —dijo Alcides con una sonrisa. Se quedaron observándolo en silencio. Al cabo de un rato, Antonio abrió un viejo cajón de la cómoda. Sacó un cuaderno gastado. Pasó lentamente varias hojas. Entonces arrancó una de ellas. La dobló con cuidado.</p>
+  </article>
+  <div class="page-num">46 / 72</div>
+</section>
+<section class="page" id="p47" data-page="47">
+  <article class="card">
+    <p>La acercó a la llama del mechón. El papel comenzó a ennegrecerse hasta convertirse en ceniza. Alcides sintió un vuelco en el pecho. —Ese era el apunte de la plata. Anselmo sonrió. Antonio observó cómo las cenizas caían al suelo. Luego murmuró para sí mismo: —Pobre compadre...</p>
+  </article>
+  <div class="page-num">47 / 72</div>
+</section>
+<section class="page" id="p48" data-page="48">
+  <article class="card">
+    <p>Ojalá haya descansado. Nada más. Ni una palabra de reproche. Ni una queja. Ni una cuenta. Solo una oración sencilla, dicha con el mismo cariño con que se recuerda a un hermano. Las lágrimas comenzaron a correr por el rostro de Alcides. —Nunca me cobró...</p>
+  </article>
+  <div class="page-num">48 / 72</div>
+</section>
+<section class="page" id="p49" data-page="49">
+  <article class="card">
+    <p>—No —respondió Joaquín. —Perdonó esa deuda hace mucho. Los tres permanecieron en silencio. Alcides comprendió entonces que había cargado durante años una deuda que solo existía dentro de él. Antonio jamás había esperado ese dinero. Lo que siempre conservó fue el afecto. Sintió vergüenza de haber creído que la amistad podía medirse con las mismas cuentas que el comercio.</p>
+  </article>
+  <div class="page-num">49 / 72</div>
+</section>
+<section class="page" id="p50" data-page="50">
+  <article class="card">
+    <p>Las monedas sirven para cerrar negocios. Los abrazos, los favores y los años compartidos cierran la vida. Respiró profundamente. Supo que ya no debía nada, y que el perdón cubre las deudas mejor que la plata. Por primera vez desde que había llegado bajo el higo sintió una paz serena, distinta.</p>
+  </article>
+  <div class="page-num">50 / 72</div>
+</section>
+<section class="page" id="p51" data-page="51">
+  <article class="card">
+    <p>No era alegría. Era descanso. Joaquín le dio una palmada en el hombro. —¿Y ahora? Alcides permaneció mirando el amanecer que empezaba a colorear los potreros. Después sonrió como sonríen los niños cuando recuerdan un sueño antiguo. —Ahora sí nos queda un asunto. Los dos amigos lo miraron.</p>
+  </article>
+  <div class="page-num">51 / 72</div>
+</section>
+<section class="page" id="p52" data-page="52">
+  <article class="card">
+    <p>—Nunca conocí el mar. Anselmo levantó despacio la vista hacia el oriente, donde el cielo comenzaba a pintarse de naranja. —Nosotros tampoco. Joaquín dejó escapar una sonrisa. —Entonces ya no es un asunto pendiente. Es una última promesa. Los tres esperaron el atardecer, para evitar el sol del día, y reanudaron la marcha.</p>
+  </article>
+  <div class="page-num">52 / 72</div>
+</section>
+<section class="page" id="p53" data-page="53">
+  <article class="card">
+    <p>Al pasar junto a un pequeño charco dejado por la lluvia, Anselmo se detuvo un instante. Miró el suelo. Después observó las abarcas de Alcides. Sonrió sin decir nada. —¿Qué fue? —preguntó Alcides. —Nada. Solo que ya casi no deja huellas. —Debe ser que ya pesa menos compadre — agregó Joaquín.</p>
+  </article>
+  <div class="page-num">53 / 72</div>
+</section>
+<section class="page" id="p54" data-page="54">
+  <article class="card">
+    <p>Cuando llegaron al puerto de los Pérez, el cielo apenas comenzaba a desteñirse sobre la sabana. La vieja canoa seguía allí, tal como Alcides la recordaba, amarrada al mismo guamo desde quién sabe cuántos años atrás Había sido una tarde de creciente. Anselmo pescaba en el Bugre, El agua venía traicionera.</p>
+  </article>
+  <div class="page-num">54 / 72</div>
+</section>
+<section class="page" id="p55" data-page="55">
+  <article class="card">
+    <p>Era morena y estrecha, ennegrecida por el agua y el sol, con las tablas pulidas por el uso de generaciones. Parecía haber esperado toda la noche por ellos, tal vez toda la vida. —Pensé que esta canoa ya no existía compadre—Dijo Alcides—Recuerdo nuestras tardes pescando juntos en esta canoa, lo que más extrañaba era volver a sentarnos juntos en estas tablas.</p>
+  </article>
+  <div class="page-num">55 / 72</div>
+</section>
+<section class="page" id="p56" data-page="56">
+  <article class="card">
+    <p>Se me salieron las lágrimas el día que la vi podrida y destartalada en la orilla hace varios años, pero ahora está de nuevo viva, entera.</p>
+  </article>
+  <div class="page-num">56 / 72</div>
+</section>
+<section class="page" id="p57" data-page="57">
+  <article class="card">
+    <p>—Las cosas también dejan sus propios fantasmas compadre—Dijo Anselmo— siempre que alguna nostalgia las ate a este mundo, y el fantasma de esta canoa, también quiere irse, solo nos estaba esperando a los tres, así como nosotros lo esperábamos a usted, ahora sí estamos completos.</p>
+  </article>
+  <div class="page-num">57 / 72</div>
+</section>
+<section class="page" id="p58" data-page="58">
+  <article class="card">
+    <p>Anselmo desató la cabuya. Joaquín empujó suavemente la embarcación. La madera suspiró al volver a sentir el abrazo del agua. Los tres subieron sin decir palabra. No hubo necesidad de escoger quién iría en la proa o en la popa. Cada uno ocupó el lugar que tantas veces había ocupado cuando eran muchachos, como si la memoria también supiera acomodar los cuerpos.</p>
+  </article>
+  <div class="page-num">58 / 72</div>
+</section>
+<section class="page" id="p59" data-page="59">
+  <article class="card">
+    <p>La corriente comenzó a llevárselos lentamente por el caño Providencia. Ninguno remaba. Los canaletes descansaban atravesados sobre la canoa, mientras el agua hacía el trabajo paciente que llevaba siglos haciendo. A uno y otro lado, los campanos, los higuerones y las ceibas inclinaban sus ramas sobre el caño, formando un túnel de sombras donde todavía dormían las garzas.</p>
+  </article>
+  <div class="page-num">59 / 72</div>
+</section>
+<section class="page" id="p60" data-page="60">
+  <article class="card">
+    <p>El rocío resbalaba desde las hojas hasta el agua con un sonido tan leve que parecía confundirse con la respiración de la madrugada. Una pareja de garzas pardas pasó volando como flechas sobre la superficie teñida con los destellos anaranjados de la tarde. Más adelante, una babilla abrió apenas los ojos antes de hundirse sin hacer una sola onda.</p>
+  </article>
+  <div class="page-num">60 / 72</div>
+</section>
+<section class="page" id="p61" data-page="61">
+  <article class="card">
+    <p>Todo seguía igual. El río nunca había aprendido a envejecer. Para cuando el horizonte se abrió de repente ya caían las primeras luces del alba. La Ciénaga Grande de Lorica apareció inmensa, todavía envuelta en la bruma del amanecer. El agua y el cielo parecían una misma cosa.</p>
+  </article>
+  <div class="page-num">61 / 72</div>
+</section>
+<section class="page" id="p62" data-page="62">
+  <article class="card">
+    <p>Solo las islas de enea y taruya rompían de vez en cuando aquel espejo infinito, donde cientos de garzas blancas permanecían inmóviles, esperando el primer pez del día. El sol comenzó a levantarse lentamente detrás de los playones. Primero doró las puntas de los juncos.</p>
+  </article>
+  <div class="page-num">62 / 72</div>
+</section>
+<section class="page" id="p63" data-page="63">
+  <article class="card">
+    <p>Después doró las alas de los pisingos. Luego fue despertando, una por una, las canoas de los pescadores que ya tendían sus atarrayas sobre la ciénaga. Desde la distancia llegaban voces. Algún silbido lejano. El golpe seco de un canalete contra la borda. Aquella era la primera vez que Alcides viajaba sin afán.</p>
+  </article>
+  <div class="page-num">63 / 72</div>
+</section>
+<section class="page" id="p64" data-page="64">
+  <article class="card">
+    <p>Solo entonces notó el espectáculo que toda su vida estuvo frente a sus ojos, invisible ante las prisas del día a día, y se asombró con lo extraordinario que habita en lo cotidiano. Suspiró profundo, y sonrió.</p>
+  </article>
+  <div class="page-num">64 / 72</div>
+</section>
+<section class="page" id="p65" data-page="65">
+  <article class="card">
+    <p>La canoa siguió dejándose llevar hasta ser recibida por aquellas aguas inconfundibles, del mismo color profundo del ámbar, que solo el Sinú posee, y los tres amigos entendieron que esas aguas doradas conocían el camino hacia el mar. Pasaron frente a barrancas donde niños descalzos se lanzaban al agua entre risas desde los palos de Guama.</p>
+  </article>
+  <div class="page-num">65 / 72</div>
+</section>
+<section class="page" id="p66" data-page="66">
+  <article class="card">
+    <p>Frente a mujeres que lavaban ropa golpeándola contra las piedras mientras conversaban. Frente a hombres remendando atarrayas bajo la sombra de los almendros. Frente a ganado que descendía lentamente hasta la orilla para beber. Nadie parecía advertir la presencia de los tres viajeros. Y, sin embargo, Alcides tuvo la certeza de que todos, sin saberlo, estaban allí para ayudarles a decir adiós.</p>
+  </article>
+  <div class="page-num">66 / 72</div>
+</section>
+<section class="page" id="p67" data-page="67">
+  <article class="card">
+    <p>El día avanzó despacio. El sol cruzó el cielo. Los tres compadres fueron testigos de cómo las sombras comenzaron a estirarse nuevamente sobre el agua. Una brisa diferente empezó a soplar. Traía un olor desconocido. Un olor limpio. Antiguo. Salobre. Alcides cerró los ojos.</p>
+  </article>
+  <div class="page-num">67 / 72</div>
+</section>
+<section class="page" id="p68" data-page="68">
+  <article class="card">
+    <p>Respiró hondo. Después los abrió con la emoción de un niño. —Ese es... Anselmo asintió. —Sí. El mar. Ninguno volvió a hablar. La corriente aceleró apenas su paso. Como si también sintiera la cercanía del destino. Poco después aparecieron los manglares. Las raíces retorcidas parecían sostener la tierra para que no se escapara hacia el agua.</p>
+  </article>
+  <div class="page-num">68 / 72</div>
+</section>
+<section class="page" id="p69" data-page="69">
+  <article class="card">
+    <p>Bandadas de pájaros blancos de picos inmensos levantaban vuelo al paso silencioso de la canoa. Los pelícanos descendían en picada sobre los cardúmenes, rompiendo por un instante el espejo del río. Y entonces el horizonte desapareció. Frente a ellos solo existía una inmensidad azul y dorada, donde el río dejaba de llamarse río.</p>
+  </article>
+  <div class="page-num">69 / 72</div>
+</section>
+<section class="page" id="p70" data-page="70">
+  <article class="card">
+    <p>Y Boca de Tinajones los recibió bajo un atardecer encendido. El sol descendía lentamente sobre el Caribe, derramando cobre y oro líquido sobre las olas. El agua dulce comenzó a mezclarse con la sal. Sin violencia. Sin prisa. Como dos viejos amigos que se abrazan después de una larga ausencia.</p>
+  </article>
+  <div class="page-num">70 / 72</div>
+</section>
+<section class="page" id="p71" data-page="71">
+  <article class="card">
+    <p>Alcides volvió la vista por última vez. Muy lejos quedaban ya Manguelito, el Bugre, la ciénaga, los caminos de polvo, el higo de la placita vieja, los fandangos, las cosechas, los amores, las tristezas y las risas de toda una vida. No sintió pena.</p>
+  </article>
+  <div class="page-num">71 / 72</div>
+</section>
+<section class="page" id="p72" data-page="72">
+  <article class="card">
+    <p>Comprendió, al fin, que parte de uno mismo permanece sembrada en cada camino que alguna vez recorrió. Mientras el último resplandor del día desaparecía sobre el mar, la embarcación continuó alejándose lentamente, hasta fundirse para siempre en la luz del horizonte.</p>
+  </article>
+  <div class="page-num">72 / 72</div>
+</section>
+
+    <section class="end" id="final">
+      <div class="end-card">
+        <h2>Fin</h2>
+        <p>El presente es un cuento corto, autoría de Mario Mendoza Villalba, dedicado al corregimiento de Manguelito y a la página Manguelito Pueblo Bonito. 30 de junio de 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="controls">
+    <button class="secondary" id="prevBtn">Anterior</button>
+    <button id="nextBtn">Siguiente</button>
+    <button class="secondary" id="fontMinus">A-</button>
+    <button class="secondary" id="fontPlus">A+</button>
+    <button class="secondary" id="shareBtn">Compartir</button>
+  </div>
+  <div class="copied" id="copied">Enlace copiado</div>
+
+  <script>
+    const sections = Array.from(document.querySelectorAll('main section'));
+    const progress = document.getElementById('progress');
+    let current = 0;
+    let fontScale = 1;
+
+    function goTo(i) {
+      current = Math.max(0, Math.min(sections.length - 1, i));
+      sections[current].scrollIntoView({behavior:'smooth', block:'start'});
+      updateProgress();
+    }
+    function updateProgress() {
+      if (current === 0) progress.textContent = 'Portada';
+      else if (current === sections.length - 1) progress.textContent = 'Final';
+      else progress.textContent = `${current} / ${sections.length - 2}`;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          current = sections.indexOf(entry.target);
+          updateProgress();
+        }
+      });
+    }, { threshold: .62 });
+    sections.forEach(s => observer.observe(s));
+    document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') goTo(current + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') goTo(current - 1);
+    });
+    document.getElementById('fontPlus').addEventListener('click', () => {
+      fontScale = Math.min(1.35, fontScale + .08);
+      document.documentElement.style.setProperty('--font-size', `calc(clamp(1.55rem, 5.4vw, 2.45rem) * ${fontScale})`);
+    });
+    document.getElementById('fontMinus').addEventListener('click', () => {
+      fontScale = Math.max(.82, fontScale - .08);
+      document.documentElement.style.setProperty('--font-size', `calc(clamp(1.55rem, 5.4vw, 2.45rem) * ${fontScale})`);
+    });
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const data = { title: 'Los tres difuntos', text: 'Cuento corto de Mario Mendoza Villalba', url: window.location.href };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else {
+          await navigator.clipboard.writeText(window.location.href);
+          const c = document.getElementById('copied'); c.classList.add('show'); setTimeout(()=>c.classList.remove('show'), 1600);
+        }
+      } catch(e) {}
+    });
+    updateProgress();
+  </script>
+</body>
+</html>
